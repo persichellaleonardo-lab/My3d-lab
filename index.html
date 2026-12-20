@@ -24,14 +24,29 @@
 <div class="row"><button id="apply" class="primary">Applica misure</button><button id="delete" class="danger">Elimina</button></div></div>
 <h3>Operazioni solide</h3><div class="actions"><button id="union">Unisci 2</button><button id="subtract">Sottrai 2</button></div><div id="selectionBar" class="selection-bar hidden"><button id="confirmBoolean" class="primary">Conferma</button><button id="cancelBoolean">Annulla</button></div><p id="selectionHelp" class="note">Premi Unisci o Sottrai, seleziona due oggetti con tocchi o clic, poi conferma. Per Sottrai, il secondo oggetto selezionato viene sottratto dal primo.</p>
 <h3>Progetto</h3><div class="row"><button id="new">Nuovo</button><button id="save">Scarica JSON</button></div><div class="row" style="margin-top:7px"><label class="filebtn" style="text-align:center">Apri JSON<input id="load" type="file" accept=".json,application/json" class="hidden"></label><button id="stl" class="primary">Esporta STL</button></div><div class="row" style="margin-top:7px"><button id="threeMF">Esporta 3MF</button><button id="home">Vista iniziale</button></div><div class="sectionline"></div><div class="row"><button id="saveLocal">Salva su dispositivo</button><button id="openLocal">Riapri salvato</button></div><p class="note">Il salvataggio locale resta nel browser di questo dispositivo. Per trasferire un progetto usa Scarica JSON e aprilo sull'altro dispositivo.</p>
-</aside><main class="workspace"><div class="toolbar"><button id="top">Dall'alto</button><button id="front">Frontale</button><button id="iso">Isometrica</button><span style="flex:1"></span><span class="small">Trascina per ruotare · pizzica per zoom</span></div><div class="stage"><canvas id="view"></canvas><div class="hint">Griglia 10 mm · Z verticale · unità mm</div></div><div class="status" id="status">Pronto. Aggiungi una forma per iniziare.</div></main></div>
+<div class="toolbar">
+<button id="selectTool">Seleziona</button>
+<button id="moveTool">↔ Sposta</button>
+<button id="rotateTool">⟳ Ruota</button>
+<button id="placeOnBase" class="primary">Appoggia sulla base</button>
+<label class="small">Spostamento
+<select id="moveSnap"><option value="1">1 mm</option><option value="5" selected>5 mm</option><option value="10">10 mm</option></select>
+</label>
+<label class="small">Rotazione
+<select id="rotateSnap"><option value="1">1°</option><option value="5" selected>5°</option><option value="10">10°</option></select>
+</label>
+<span style="flex:1"></span>
+<button id="top">Dall'alto</button>
+<button id="front">Frontale</button>
+<button id="iso">Isometrica</button>
+</div>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {STLExporter} from 'three/addons/exporters/STLExporter.js';
 const $=s=>document.querySelector(s),round=n=>Math.round(n*10)/10,statusEl=$('#status'),say=t=>statusEl.textContent=t;
-let scene,camera,renderer,controls,selected=null,items=[],selectedSet=[],counter=1,booleanMode=null;
+let scene,camera,renderer,controls,transform,transformHelper,selected=null,items=[],selectedSet=[],counter=1,booleanMode=null,activeMode='select';
 const canvas=$('#view');scene=new THREE.Scene();scene.background=new THREE.Color('#0b1220');camera=new THREE.PerspectiveCamera(45,1,.1,5000);camera.up.set(0,0,1);camera.position.set(170,-190,155);
 renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,0,15);controls.maxPolarAngle=Math.PI*.495;
 scene.add(new THREE.HemisphereLight(0xffffff,0x35445c,2));const light=new THREE.DirectionalLight(0xffffff,2.1);light.position.set(120,-80,180);scene.add(light);const grid=new THREE.GridHelper(300,30,0x66809d,0x34445b);grid.rotation.x=Math.PI/2;scene.add(grid);scene.add(new THREE.AxesHelper(65));
