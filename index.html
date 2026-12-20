@@ -28,6 +28,7 @@
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {TransformControls} from 'three/addons/controls/TransformControls.js';
 import {STLExporter} from 'three/addons/exporters/STLExporter.js';
 const $=s=>document.querySelector(s),round=n=>Math.round(n*10)/10,statusEl=$('#status'),say=t=>statusEl.textContent=t;
 let scene,camera,renderer,controls,selected=null,items=[],selectedSet=[],counter=1,booleanMode=null;
