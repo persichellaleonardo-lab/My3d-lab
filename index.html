@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>My3D Lab – Nuova versione</title>
+<title>My3D Lab v17</title>
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#172235;--panel2:#202e44;--line:#31435d;--txt:#f2f6fc;--muted:#a8b7cc;--accent:#69d5c2;--orange:#ffbd69}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px system-ui,-apple-system,Segoe UI,sans-serif}
 header{height:56px;padding:0 14px;display:flex;align-items:center;background:#111c2c;border-bottom:1px solid var(--line);font-size:18px;font-weight:700}
-.app{display:grid;grid-template-columns:310px 1fr;min-height:calc(100vh - 56px)}aside{background:var(--panel);padding:13px;border-right:1px solid var(--line);overflow:auto}
-.workspace{min-width:0;display:flex;flex-direction:column}.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px;background:#121e30;border-bottom:1px solid var(--line)}
+.app{display:grid;grid-template-columns:310px minmax(0,1fr);height:calc(100vh - 56px);min-height:0;overflow:hidden}aside{background:var(--panel);padding:13px;border-right:1px solid var(--line);overflow:auto;min-height:0}
+.workspace{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:9px;background:#121e30;border-bottom:1px solid var(--line)}
 button,select,.filebtn{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-weight:600;cursor:pointer}
 button:hover,.filebtn:hover,select:hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#08211e;border-color:var(--accent)}button.danger{color:#ffaaa5}
 button:disabled{opacity:.45}.active{border-color:var(--orange)!important;color:var(--orange)!important}
-.stage{position:relative;flex:1;min-height:500px;background:radial-gradient(ellipse at center,#1c2a3e,#0b1220 70%)}#view{width:100%;height:100%;min-height:500px;display:block;touch-action:none}
+.stage{position:relative;flex:1;min-height:0;min-width:0;overflow:hidden;background:radial-gradient(ellipse at center,#1c2a3e,#0b1220 70%)}#view{width:100%;height:100%;min-height:0;display:block;touch-action:none}
 .hint{position:absolute;bottom:10px;left:10px;padding:8px 10px;background:#111c2cdd;border:1px solid #34445a;border-radius:8px;color:#c1ccdb;font-size:12px;pointer-events:none}
 .status{padding:9px 13px;background:#111c2c;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
 h3{margin:14px 0 7px;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:#a9bad0}
 .field{display:grid;grid-template-columns:1fr 112px;align-items:center;gap:8px;margin:7px 0;color:var(--muted)}input{width:100%;background:#0d1726;border:1px solid var(--line);border-radius:7px;color:var(--txt);padding:8px;min-width:0}input[type=number]{text-align:right}
 .row{display:flex;gap:7px;align-items:center}.row>*{flex:1}.objectlist{display:flex;flex-direction:column;gap:5px;margin-top:7px}
 .obj{display:flex;justify-content:space-between;align-items:center;background:#101b2b;border:1px solid var(--line);padding:8px;border-radius:8px;gap:6px;text-align:left}.obj.selected{border-color:var(--orange);background:#3a2b1c}
-.small,.note{font-size:11px;color:var(--muted)}.note{line-height:1.45}.hidden{display:none!important}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.shape-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:210px;overflow:auto}.shape-panel button{font-size:12px;padding:9px 4px}#shapeSearch{width:100%}.sectionline{height:1px;background:var(--line);margin:12px 0}.advanced-scale{margin:10px 0;padding:9px 10px;background:#101b2b;border:1px solid var(--line);border-radius:8px}.advanced-scale summary{cursor:pointer;font-weight:650;color:#c5d2e3;list-style-position:inside}.advanced-scale[open] summary{color:var(--accent)}.advanced-scale .note{margin:8px 0}.modalback{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}.modal{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 20px 70px #0009}.modal h3{margin:0 0 12px}.modal .field{grid-template-columns:1fr 120px}.modal-actions{display:flex;gap:8px;margin-top:15px}.modal-actions button{flex:1}
-@media(max-width:800px){.app{grid-template-columns:1fr;grid-template-rows:minmax(400px,55vh) auto}.workspace{order:1}.stage,#view{min-height:380px}.toolbar{position:sticky;top:56px;z-index:4}.app aside{order:2;border:0;border-top:1px solid var(--line)}header span{display:none}}
+.small,.note{font-size:11px;color:var(--muted)}.note{line-height:1.45}.hidden{display:none!important}.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.shape-panel{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:210px;overflow:auto}.shape-panel button{font-size:12px;padding:9px 4px}#shapeSearch{width:100%}.sectionline{height:1px;background:var(--line);margin:12px 0}.side-group{margin:8px 0;border:1px solid var(--line);border-radius:9px;background:#101b2b;overflow:hidden}.side-group>summary{cursor:pointer;list-style:none;padding:11px 10px;font-weight:700;color:#dce7f5;display:flex;align-items:center;gap:8px}.side-group>summary::-webkit-details-marker{display:none}.side-group>summary::after{content:"＋";margin-left:auto;color:var(--muted);font-size:12px}.side-group[open]>summary{color:var(--accent);border-bottom:1px solid var(--line)}.side-group[open]>summary::after{content:"－"}.side-content{padding:9px}.side-content>h3:first-child{margin-top:0}.side-content>h3{margin-top:10px}.side-group .online-library{padding:0;border:0;background:transparent}.side-group .library-card{margin-top:8px}.advanced-scale{margin:10px 0;padding:9px 10px;background:#101b2b;border:1px solid var(--line);border-radius:8px}.advanced-scale summary{cursor:pointer;font-weight:650;color:#c5d2e3;list-style-position:inside}.advanced-scale[open] summary{color:var(--accent)}.advanced-scale .note{margin:8px 0}.online-library{padding:10px;background:#101b2b;border:1px solid var(--line);border-radius:9px}.online-library input{margin:6px 0 8px}.library-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.library-card{padding:9px;border:1px solid var(--line);border-radius:8px;background:#0d1726;margin-top:8px}.library-card strong{display:block;margin-bottom:4px}.library-card .note{margin:5px 0 8px}.library-links{display:grid;grid-template-columns:1fr 1fr;gap:6px}.library-links a{display:block;text-decoration:none;text-align:center;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:8px 5px;font-size:12px;font-weight:600}.library-links a:hover{border-color:var(--accent)}.material-panel{padding:10px;background:#101b2b;border:1px solid var(--line);border-radius:9px}.material-panel .field{grid-template-columns:1fr 105px}.material-panel select{width:100%}.modalback{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}.modal{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 20px 70px #0009}.modal h3{margin:0 0 12px}.modal .field{grid-template-columns:1fr 120px}.modal-actions{display:flex;gap:8px;margin-top:15px}.modal-actions button{flex:1}
+@media(max-width:800px){.app{height:auto;min-height:calc(100vh - 56px);overflow:visible;grid-template-columns:1fr;grid-template-rows:minmax(400px,55vh) auto}.workspace{order:1;min-height:0;overflow:visible}.stage,#view{min-height:380px}.toolbar{position:sticky;top:56px;z-index:4}.app aside{order:2;border:0;border-top:1px solid var(--line)}header span{display:none}}
 @media(max-width:430px){aside{padding:11px}.toolbar button{font-size:11px;padding:7px}.stage,#view{min-height:42vh}.field{grid-template-columns:1fr 105px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.10/build/index.module.js","three-bvh-csg":"https://cdn.jsdelivr.net/npm/three-bvh-csg@0.0.18/build/index.module.js"}}</script>
@@ -32,40 +32,49 @@ h3{margin:14px 0 7px;font-size:13px;text-transform:uppercase;letter-spacing:.07e
 <header>🧊 My3D Lab <span style="font-size:12px;font-weight:400;color:#a8b7cc;margin-left:10px">Laboratorio 3D · millimetri</span></header>
 <div class="app">
 <aside>
-<h3>➕ Aggiungi forma</h3><input id="shapeSearch" type="search" placeholder="⌕ Cerca figura…" style="margin-bottom:7px"><div id="shapePanel" class="shape-panel"></div>
-<h3>Libreria meccanica</h3><div id="libraryPanel" class="shape-panel"></div><p class="note">Componenti parametrici di base: verifica sempre tolleranze e accoppiamenti prima della stampa.</p>
-<button id="addText" style="width:100%;margin-top:7px">T Aggiungi testo 3D</button>
-<h3>Oggetti nel progetto</h3><div id="objectlist" class="objectlist"></div>
-<p class="note">Seleziona un oggetto nella scena o nell'elenco. Usa Ctrl/Shift sul computer per selezioni multiple.</p>
-<h3>Oggetto selezionato</h3><div id="empty" class="note">Seleziona un oggetto nella lista o nella scena.</div>
-<div id="props" class="hidden">
-<div class="field"><label>Nome</label><input id="pname"></div>
-<div class="field"><label>Colore pezzo</label><input id="pcolor" type="color" value="#65cdbd" style="height:36px;padding:3px"></div>
-<button id="openGeometryEditor" style="width:100%;margin:8px 0">⚙ Modifica geometria</button>
-<details class="advanced-scale">
-<summary>Avanzate – Scala X/Y/Z</summary>
-<p class="note">Ridimensiona l'intero oggetto indipendentemente dai parametri della geometria.</p>
-<div class="field"><label>Larghezza X (mm)</label><input id="sx" type="number" min=".1" step=".5"></div>
-<div class="field"><label>Profondità Y (mm)</label><input id="sy" type="number" min=".1" step=".5"></div>
-<div class="field"><label>Altezza Z (mm)</label><input id="sz" type="number" min=".1" step=".5"></div>
+<details class="side-group" open>
+ <summary>➕ Crea oggetti</summary>
+ <div class="side-content">
+  <h3>Forme base</h3><input id="shapeSearch" type="search" placeholder="⌕ Cerca figura…" style="margin-bottom:7px"><div id="shapePanel" class="shape-panel"></div>
+  <details class="side-group" open>
+   <summary>✨ Generatore geometrico</summary>
+   <div class="side-content">
+    <div class="online-library" id="geometryGenerator">
+     <label for="geometryPrompt"><strong>Descrivi il pezzo che vuoi creare</strong></label>
+     <textarea id="geometryPrompt" rows="4" style="width:100%;margin:7px 0;background:#0d1726;border:1px solid var(--line);border-radius:7px;color:var(--txt);padding:9px;resize:vertical" placeholder="Es. Crea un tubo con diametro esterno 30 mm, interno 20 mm e altezza 50 mm"></textarea>
+     <button class="primary" id="generateGeometry" style="width:100%">Crea oggetto 3D</button>
+     <p class="note" id="generatorStatus" aria-live="polite">Il generatore riconosce forme geometriche e misure espresse in millimetri. Non usa servizi esterni né richiede registrazione.</p>
+     <div class="library-card"><strong>Tipi di pezzi supportati</strong><p class="note">Cubi e blocchi, piastre, cilindri, tubi cavi, rondelle, dadi esagonali, staffe a L, coni, sfere e pulegge. Dopo la creazione puoi usare Modifica geometria, scala, rotazione e duplicazione.</p></div>
+     <div class="library-card" id="geometryCatalogue"><strong>Cerca e scegli un pezzo</strong><p class="note">Cerca per nome oppure apri la tendina. Seleziona un modello per leggere cosa fa e caricare un esempio modificabile.</p><input id="geometrySearch" type="search" placeholder="Cerca: ingranaggio, tubo, staffa…" aria-label="Cerca un tipo di pezzo"><select id="geometrySelect" size="1" style="width:100%;margin:5px 0"></select><p class="note" id="geometryDescription" aria-live="polite">Scegli un pezzo per visualizzarne la descrizione.</p><button type="button" id="useGeometryExample" style="width:100%" disabled>Usa questo modello</button></div>
+     <p class="note">Questa prima versione interpreta descrizioni strutturate e genera geometrie parametriche locali. Non è ancora un'intelligenza artificiale: richieste artistiche o forme complesse non vengono generate automaticamente. L'integrazione GPT sarà sviluppata nella futura versione desktop.</p>
+    </div>
+   </div>
+  </details>
+  <button id="addText" style="width:100%;margin-top:7px">T Aggiungi testo 3D</button>
+ </div>
 </details>
-<div class="field"><label>Posizione X</label><input id="px" type="number" step="1"></div>
-<div class="field"><label>Posizione Y</label><input id="py" type="number" step="1"></div>
-<div class="field"><label>Posizione Z</label><input id="pz" type="number" step="1"></div>
-<div class="field"><label>Rotazione X (°)</label><input id="rx" type="number" step="1"></div>
-<div class="field"><label>Rotazione Y (°)</label><input id="ry" type="number" step="1"></div>
-<div class="field"><label>Rotazione Z (°)</label><input id="rz" type="number" step="1"></div>
-<div class="row"><button id="apply" class="primary">Applica modifiche</button><button id="delete" class="danger">Elimina</button></div>
-</div>
-<h3>Operazioni solide</h3><div class="actions"><button id="union">Unisci 2</button><button id="subtract">Sottrai 2</button></div>
-<div class="row" style="margin-top:7px"><button id="confirmBoolean" class="primary">Conferma</button><button id="cancelBoolean">Annulla</button></div>
-<p id="selectionHelp" class="note">Per le booleane: premi Unisci o Sottrai, seleziona due oggetti e premi Conferma. Il secondo viene sottratto dal primo.</p>
-<h3>Progetto</h3>
-<div class="row"><button id="new">Nuovo</button><button id="save">Scarica JSON</button></div>
-<div class="row" style="margin-top:7px"><label class="filebtn" style="text-align:center">Apri JSON<input id="load" type="file" accept=".json,application/json" hidden></label><button id="stl" class="primary">Esporta STL</button></div>
-<div class="row" style="margin-top:7px"><button id="threeMF">Esporta 3MF</button><button id="home">Vista iniziale</button></div>
-<div class="sectionline"></div><div class="row"><button id="saveLocal">Salva su dispositivo</button><button id="openLocal">Riapri salvato</button></div>
-<p class="note">Il salvataggio locale resta nel browser di questo dispositivo. Per trasferire un progetto usa Scarica JSON.</p>
+<details class="side-group" open>
+ <summary>📦 Oggetti nel progetto</summary>
+ <div class="side-content"><div id="objectlist" class="objectlist"></div><p class="note">Seleziona un oggetto nella scena o nell'elenco. Usa Ctrl/Shift sul computer per selezioni multiple.</p></div>
+</details>
+<details class="side-group" open>
+ <summary>⚙️ Modifica oggetto selezionato</summary>
+ <div class="side-content">
+  <div id="empty" class="note">Seleziona un oggetto nella lista o nella scena.</div>
+  <div id="props" class="hidden">
+   <div class="field"><label>Nome</label><input id="pname"></div><div class="field"><label>Colore pezzo</label><input id="pcolor" type="color" value="#65cdbd" style="height:36px;padding:3px"></div>
+   <button id="openGeometryEditor" style="width:100%;margin:8px 0">⚙ Modifica geometria</button>
+   <details class="advanced-scale"><summary>Avanzate – Scala X/Y/Z</summary><p class="note">Ridimensiona l'intero oggetto indipendentemente dai parametri della geometria.</p><div class="field"><label>Larghezza X (mm)</label><input id="sx" type="number" min=".1" step=".5"></div><div class="field"><label>Profondità Y (mm)</label><input id="sy" type="number" min=".1" step=".5"></div><div class="field"><label>Altezza Z (mm)</label><input id="sz" type="number" min=".1" step=".5"></div></details>
+   <div class="field"><label>Posizione X</label><input id="px" type="number" step="1"></div><div class="field"><label>Posizione Y</label><input id="py" type="number" step="1"></div><div class="field"><label>Posizione Z</label><input id="pz" type="number" step="1"></div><div class="field"><label>Rotazione X (°)</label><input id="rx" type="number" step="1"></div><div class="field"><label>Rotazione Y (°)</label><input id="ry" type="number" step="1"></div><div class="field"><label>Rotazione Z (°)</label><input id="rz" type="number" step="1"></div>
+   <div class="row"><button id="apply" class="primary">Applica modifiche</button><button id="delete" class="danger">Elimina</button></div>
+  </div>
+ </div>
+</details>
+<details class="side-group"><summary>🧩 Operazioni solide</summary><div class="side-content"><div class="actions"><button id="union">Unisci 2</button><button id="subtract">Sottrai 2</button></div><div class="row" style="margin-top:7px"><button id="confirmBoolean" class="primary">Conferma</button><button id="cancelBoolean">Annulla</button></div><p id="selectionHelp" class="note">Per le booleane: premi Unisci o Sottrai, seleziona due oggetti e premi Conferma. Il secondo viene sottratto dal primo.</p></div></details>
+<details class="side-group"><summary>🖨️ Materiale di stampa · Bambu Lab A1</summary><div class="side-content"><div class="material-panel">
+ <div class="field"><label for="materialPreset">Filamento</label><select id="materialPreset"><option value="PLA">PLA</option><option value="PETG">PETG</option><option value="TPU">TPU 95A</option></select></div><div class="field"><label for="nozzleTemp">Ugello (°C)</label><input id="nozzleTemp" type="number" min="170" max="300" step="1"></div><div class="field"><label for="bedTemp">Piatto (°C)</label><input id="bedTemp" type="number" min="0" max="110" step="1"></div><div class="field"><label for="printSpeed">Velocità indicativa (mm/s)</label><input id="printSpeed" type="number" min="5" max="300" step="5"></div><div class="field"><label for="layerHeight">Altezza layer (mm)</label><input id="layerHeight" type="number" min="0.08" max="0.32" step="0.02"></div><div class="field"><label for="infill">Riempimento (%)</label><input id="infill" type="number" min="0" max="100" step="5"></div><button id="applyMaterialPreset" class="primary" style="width:100%;margin-top:5px">Ripristina valori consigliati</button><p class="note">Preset iniziali modificabili per filamenti generici Elegoo e Mammut. Sono indicazioni da trasferire/verificare in Bambu Studio, non un profilo di slicing: controlla sempre la scheda del produttore e fai una prova.</p>
+</div></div></details>
+<details class="side-group"><summary>💾 Progetto e file</summary><div class="side-content"><div class="row"><button id="new">Nuovo</button><button id="save">Scarica JSON</button></div><div class="row" style="margin-top:7px"><label class="filebtn" style="text-align:center">Apri JSON<input id="load" type="file" accept=".json,application/json" hidden></label><button id="stl" class="primary">Esporta STL</button></div><div class="row" style="margin-top:7px"><button id="threeMF">Esporta 3MF</button><button id="home">Vista iniziale</button></div><div class="sectionline"></div><div class="row"><button id="saveLocal">Salva su dispositivo</button><button id="openLocal">Riapri salvato</button></div><p class="note">Il salvataggio locale resta nel browser di questo dispositivo. Per trasferire un progetto usa Scarica JSON.</p></div></details>
 </aside>
 <div id="geometryModal" class="modalback hidden">
  <div class="modal">
@@ -77,7 +86,7 @@ h3{margin:14px 0 7px;font-size:13px;text-transform:uppercase;letter-spacing:.07e
 </div>
 <main class="workspace">
 <div class="toolbar">
-<button id="selectTool" class="active">Seleziona</button><button id="moveTool">↔ Sposta</button><button id="rotateTool">⟳ Ruota</button><button id="drawPathTool">✎ Disegno a mano libera</button><button id="undo" disabled>↶ Annulla</button><button id="placeOnBase" class="primary">Appoggia sulla base</button>
+<button id="selectTool" class="active">Seleziona</button><button id="duplicateObject" class="primary">⧉ Duplica oggetto</button><button id="moveTool">↔ Sposta</button><button id="rotateTool">⟳ Ruota</button><button id="drawPathTool">✎ Disegno a mano libera</button><button id="undo" disabled>↶ Annulla</button><button id="placeOnBase" class="primary">Appoggia sulla base (Z=0)</button><button id="wireframeToggle">◇ Vista a linee</button>
 <label class="small">Spostamento <select id="moveSnap"><option value="1">1 mm</option><option value="5" selected>5 mm</option><option value="10">10 mm</option></select></label>
 <label class="small">Rotazione <select id="rotateSnap"><option value="1">1°</option><option value="5" selected>5°</option><option value="10">10°</option></select></label>
 <span class="small" style="margin-left:4px">Pan: tasto destro / due dita</span><span style="flex:1"></span><button id="top">Dall'alto</button><button id="front">Frontale</button><button id="iso">Isometrica</button>
@@ -164,7 +173,13 @@ function geometryParamSpec(type){
   sphere:[['diameter','Diametro (mm)',40]],
   tube:[['outerDiameter','Diametro esterno (mm)',40],['innerDiameter','Diametro interno (mm)',24],['height','Altezza (mm)',40]],
   plane:[['width','Larghezza X (mm)',40],['depth','Profondità Y (mm)',40],['thickness','Spessore (mm)',2]],
-  pulley:[['diameter','Diametro esterno (mm)',60],['holeDiameter','Diametro foro (mm)',16],['height','Spessore (mm)',12]]
+  pulley:[['diameter','Diametro esterno (mm)',60],['holeDiameter','Diametro foro (mm)',16],['height','Spessore (mm)',12]],
+  nut:[['diameter','Larghezza tra vertici (mm)',18],['holeDiameter','Diametro foro (mm)',8],['height','Altezza (mm)',10]],
+  bracket:[['width','Larghezza (mm)',50],['height','Altezza (mm)',40],['depth','Profondità (mm)',20],['thickness','Spessore (mm)',4]],
+  gear:[['teeth','Numero denti',24],['diameter','Diametro esterno (mm)',50],['holeDiameter','Diametro foro (mm)',8],['thickness','Spessore (mm)',8]],
+  flange:[['diameter','Diametro esterno (mm)',60],['holeDiameter','Foro centrale (mm)',20],['boltHoleDiameter','Diametro fori fissaggio (mm)',5],['boltCount','Numero fori fissaggio',4],['thickness','Spessore (mm)',6]],
+  elbow:[['diameter','Diametro tubo (mm)',20],['radius','Raggio curva (mm)',30],['angle','Angolo (gradi)',90]],
+  hinge:[['length','Lunghezza (mm)',50],['width','Larghezza (mm)',20],['thickness','Spessore (mm)',3],['pinDiameter','Diametro perno (mm)',4]]
  };
  return specs[type]||null;
 }
@@ -182,6 +197,12 @@ function makeParamGeometry(type,p){
  if(type==='tube'){const outer=n('outerDiameter')/2,inner=Math.min(n('innerDiameter')/2,outer-.2),sh=new THREE.Shape();sh.absarc(0,0,outer,0,Math.PI*2,false);const h=new THREE.Path();h.absarc(0,0,Math.max(.1,inner),0,Math.PI*2,true);sh.holes.push(h);const g=new THREE.ExtrudeGeometry(sh,{depth:n('height'),bevelEnabled:false,curveSegments:48});g.translate(0,0,-n('height')/2);return g}
  if(type==='plane')return new THREE.BoxGeometry(n('width'),n('depth'),n('thickness'));
  if(type==='pulley')return pulleyGeometry(n('diameter')/2,n('holeDiameter')/2,n('height'));
+ if(type==='nut'){const r=n('diameter')/2,inner=n('holeDiameter')/2;if(inner>=r*.85)return null;const sh=new THREE.Shape();for(let i=0;i<6;i++){const a=Math.PI/3*i+Math.PI/6;const x=Math.cos(a)*r,y=Math.sin(a)*r;i?sh.lineTo(x,y):sh.moveTo(x,y)}sh.closePath();const h=new THREE.Path();h.absarc(0,0,inner,0,Math.PI*2,true);sh.holes.push(h);const g=new THREE.ExtrudeGeometry(sh,{depth:n('height'),bevelEnabled:false,curveSegments:32});g.translate(0,0,-n('height')/2);return g}
+ if(type==='bracket'){const w=n('width'),h=n('height'),t=Math.min(n('thickness'),w*.45,h*.45),sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(w,0);sh.lineTo(w,t);sh.lineTo(t,t);sh.lineTo(t,h);sh.lineTo(0,h);sh.closePath();const g=new THREE.ExtrudeGeometry(sh,{depth:n('depth'),bevelEnabled:false});g.translate(-w/2,-h/2,-n('depth')/2);return g}
+ if(type==='gear'){const teeth=Math.max(6,Math.min(120,Math.round(n('teeth')))),outer=n('diameter')/2,root=outer*.86,inner=Math.min(n('holeDiameter')/2,root*.65),sh=new THREE.Shape();for(let i=0;i<teeth;i++){const base=i/teeth*Math.PI*2,steps=[[-.50,root],[-.34,root],[-.25,outer], [.25,outer],[.34,root],[.50,root]];steps.forEach(([f,r],j)=>{const a=base+f*(Math.PI*2/teeth),x=Math.cos(a)*r,y=Math.sin(a)*r;if(i===0&&j===0)sh.moveTo(x,y);else sh.lineTo(x,y)})}sh.closePath();const h=new THREE.Path();h.absarc(0,0,inner,0,Math.PI*2,true);sh.holes.push(h);const g=new THREE.ExtrudeGeometry(sh,{depth:n('thickness'),bevelEnabled:false,curveSegments:12});g.translate(0,0,-n('thickness')/2);return g}
+ if(type==='flange'){const r=n('diameter')/2,sh=new THREE.Shape();sh.absarc(0,0,r,0,Math.PI*2,false);const center=new THREE.Path();center.absarc(0,0,Math.min(n('holeDiameter')/2,r*.8),0,Math.PI*2,true);sh.holes.push(center);const count=Math.max(2,Math.min(16,Math.round(n('boltCount')))),boltR=Math.max(.2,n('boltHoleDiameter')/2),pitch=r*.72;for(let i=0;i<count;i++){const a=i/count*Math.PI*2,h=new THREE.Path();h.absarc(Math.cos(a)*pitch,Math.sin(a)*pitch,boltR,0,Math.PI*2,true);sh.holes.push(h)}const g=new THREE.ExtrudeGeometry(sh,{depth:n('thickness'),bevelEnabled:false,curveSegments:32});g.translate(0,0,-n('thickness')/2);return g}
+ if(type==='elbow'){const radius=Math.max(n('radius'),n('diameter')),outer=n('diameter')/2,inner=Math.max(.2,outer-Math.max(1,outer*.22)),a=THREE.MathUtils.degToRad(Math.max(30,Math.min(180,n('angle')))),pts=[];for(let i=0;i<=64;i++){const t=a*i/64;pts.push(new THREE.Vector3(radius*Math.sin(t),0,radius*(1-Math.cos(t))))}const path=new THREE.CatmullRomCurve3(pts),frames=path.computeFrenetFrames(64,false),pos=[],idx=[];for(let i=0;i<=64;i++){const c=path.getPointAt(i/64),N=frames.normals[i],B=frames.binormals[i];for(let j=0;j<32;j++){const q=j/32*Math.PI*2,co=Math.cos(q),si=Math.sin(q);for(const r of [outer,inner]){const v=c.clone().addScaledVector(N,r*co).addScaledVector(B,r*si);pos.push(v.x,v.y,v.z)}}}for(let i=0;i<64;i++)for(let j=0;j<32;j++){const a0=i*64+j*2,b0=i*64+((j+1)%32)*2,c0=(i+1)*64+((j+1)%32)*2,d0=(i+1)*64+j*2;idx.push(a0,b0,d0,b0,c0,d0);const ai=a0+1,bi=b0+1,ci=c0+1,di=d0+1;idx.push(ai,di,bi,bi,di,ci)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g}
+ if(type==='hinge'){const l=n('length'),w=n('width'),t=n('thickness'),pin=Math.max(.8,n('pinDiameter')),parts=[];const add=(g,x=0,y=0,z=0)=>{g.translate(x,y,z);parts.push(g)};add(new THREE.BoxGeometry(l*.48,w/2,t),-l*.26,-w/4,0);add(new THREE.BoxGeometry(l*.48,w/2,t),l*.26,w/4,0);const knuckleR=pin*.85,knuckleLen=l/5;for(let i=0;i<5;i++){const x=-l/2+knuckleLen*(i+.5),cyl=new THREE.CylinderGeometry(knuckleR,knuckleR,knuckleLen*.96,24);cyl.rotateZ(Math.PI/2);add(cyl,x,0,0)}const shaft=new THREE.CylinderGeometry(pin/2,pin/2,l*1.04,24);shaft.rotateZ(Math.PI/2);add(shaft,0,0,0);const merged=new THREE.BufferGeometry(),positions=[],normals=[],indices=[];let offset=0;for(const g of parts){const q=g.toNonIndexed(),pa=q.getAttribute('position'),na=q.getAttribute('normal');for(let i=0;i<pa.count;i++){positions.push(pa.getX(i),pa.getY(i),pa.getZ(i));normals.push(na.getX(i),na.getY(i),na.getZ(i));indices.push(offset++)}q.dispose();g.dispose()}merged.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));merged.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));merged.setIndex(indices);merged.computeBoundingSphere();return merged}
  return null;
 }
 function openGeometryEditor(){
@@ -211,17 +232,118 @@ $('#applyGeometry').onclick=()=>{
 };
 function updateSelection(){items.forEach(o=>{const on=selectedSet.includes(o);o.material.color.set(on?0xffbd69:(o.userData.color||'#65cdbd'));o.material.emissive.set(on?0x3c2100:0)});selected=selectedSet.at(-1)||null;if(selected&&activeMode!=='select'&&!booleanMode)transform.attach(selected);else transform.detach();$('#empty').classList.toggle('hidden',!!selected);$('#props').classList.toggle('hidden',!selected);if(selected){$('#pname').value=selected.userData.name;$('#pcolor').value=selected.userData.color||'#65cdbd';const b=new THREE.Box3().setFromObject(selected),s=new THREE.Vector3();b.getSize(s);$('#sx').value=round(s.x);$('#sy').value=round(s.y);$('#sz').value=round(s.z);$('#px').value=round(selected.position.x);$('#py').value=round(selected.position.y);$('#pz').value=round(selected.position.z);$('#rx').value=round(THREE.MathUtils.radToDeg(selected.rotation.x));$('#ry').value=round(THREE.MathUtils.radToDeg(selected.rotation.y));$('#rz').value=round(THREE.MathUtils.radToDeg(selected.rotation.z))}renderList()}
 function choose(m,multi=false){if(booleanMode){if(m&&!selectedSet.includes(m)&&selectedSet.length<2)selectedSet.push(m);updateSelection();$('#selectionHelp').textContent='Selezionati '+selectedSet.length+' di 2. '+(selectedSet.length===2?'Premi Conferma.':'Seleziona il secondo oggetto.');return}if(!multi)selectedSet=[];if(m){if(multi&&selectedSet.includes(m))selectedSet=selectedSet.filter(x=>x!==m);else if(!selectedSet.includes(m))selectedSet.push(m)}updateSelection()}
-function addShape(t){const label=shapes.find(x=>x[0]===t)?.[1]||t,m=new THREE.Mesh(geometry(t),mat());m.userData={id:counter++,type:t,name:label,color:'#65cdbd'};m.position.set(items.length*8,0,20);scene.add(m);items.push(m);choose(m);say(label+' aggiunto.')}
+function duplicateSelected(){if(booleanMode)return say('Termina prima l’operazione booleana.');if(!selected)return say('Seleziona prima un oggetto da duplicare.');const source=selected;source.updateWorldMatrix(true,true);const bounds=new THREE.Box3().setFromObject(source),size=bounds.getSize(new THREE.Vector3());const copy=source.clone();copy.geometry=source.geometry.clone();copy.material=Array.isArray(source.material)?source.material.map(m=>m.clone()):source.material.clone();copy.userData=JSON.parse(JSON.stringify(source.userData));copy.userData.id=counter++;copy.userData.name=(source.userData.name||'Oggetto')+' copia';copy.position.copy(source.position);copy.position.x+=Math.max(size.x,1)+5;copy.rotation.copy(source.rotation);copy.scale.copy(source.scale);scene.add(copy);items.push(copy);choose(copy);say('Oggetto duplicato e spostato di fianco.');}
+$('#duplicateObject').onclick=duplicateSelected;
+function addShape(t){const label=shapes.find(x=>x[0]===t)?.[1]||t,m=new THREE.Mesh(geometry(t),mat());if(wireframeView)m.material.wireframe=true;m.userData={id:counter++,type:t,name:label,color:'#65cdbd'};m.position.set(items.length*8,0,20);scene.add(m);items.push(m);choose(m);say(label+' aggiunto.')}
+function parseDimensionValues(text){
+ const clean=text.toLocaleLowerCase('it').replace(/,/g,'.');
+ const nums=[...clean.matchAll(/(\d+(?:\.\d+)?)\s*(?:mm|millimetri)?/g)].map(m=>Number(m[1])).filter(n=>Number.isFinite(n)&&n>0&&n<2000);
+ const pick=(patterns,fallback)=>{for(const re of patterns){const m=clean.match(re);if(m)return Number(m[1].replace(',','.'))}return fallback};
+ return {clean,nums,pick};
+}
+function generateFromDescription(){
+ const raw=$('#geometryPrompt').value.trim();if(!raw){$('#generatorStatus').textContent='Scrivi prima una descrizione del pezzo.';return}
+ const {clean,nums,pick}=parseDimensionValues(raw);let type='box',name='Blocco personalizzato',params={};
+ if(/ingranaggio|ruota dentata/.test(clean)){type='gear';name='Ingranaggio personalizzato';params={teeth:pick([/(?:denti|dent[i]?)[^\d]{0,8}(\d+)/],nums[0]||24),diameter:pick([/(?:diametro)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums[1]||50),holeDiameter:pick([/(?:foro)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums[2]||8),thickness:pick([/(?:spessore)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums.at(-1)||8)};}
+ else if(/flangia|flange/.test(clean)){type='flange';name='Flangia personalizzata';params={diameter:pick([/(?:diametro)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums[0]||60),holeDiameter:pick([/(?:foro centrale|foro)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums[1]||20),boltHoleDiameter:pick([/(?:fori? da|diametro fori?)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums[2]||5),boltCount:pick([/(\d+)\s*fori/],nums[3]||4),thickness:pick([/(?:spessore)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums.at(-1)||6)};}
+ else if(/gomito|raccordo a l|curva a 90/.test(clean)){type='elbow';name='Raccordo a gomito';params={diameter:pick([/(?:diametro)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums[0]||20),radius:pick([/(?:raggio)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums[1]||30),angle:pick([/(?:angolo|gradi)[^\d]{0,8}(\d+(?:\.\d+)?)/],90)};}
+ else if(/cerniera|cardine/.test(clean)){type='hinge';name='Cerniera personalizzata';params={length:pick([/(?:lunghezza)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums[0]||50),width:pick([/(?:larghezza)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums[1]||20),thickness:pick([/(?:spessore)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums[2]||3),pinDiameter:pick([/(?:perno)[^\d]{0,8}(\d+(?:\.\d+)?)/],nums.at(-1)||4)};}
+ else if(/tubo|raccordo diritto|boccola/.test(clean)){type='tube';name='Tubo personalizzato';params={outerDiameter:pick([/(?:diametro\s*(?:esterno|est\.?)[^\d]{0,12})(\d+(?:\.\d+)?)/,/(?:esterno|est\.?)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[0]||30),innerDiameter:pick([/(?:diametro\s*(?:interno|int\.?)[^\d]{0,12})(\d+(?:\.\d+)?)/,/(?:interno|int\.?)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[1]||20),height:pick([/(?:altezza|lunghezza|profondita)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums.at(-1)||40)};}
+ else if(/dado|ghiera esagonale/.test(clean)){type='nut';name='Dado esagonale personalizzato';params={diameter:pick([/(?:diametro|larghezza)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[0]||18),holeDiameter:pick([/(?:foro|interno)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[1]||8),height:pick([/(?:altezza|spessore)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums.at(-1)||10)};}
+ else if(/staffa|squadretta|angolare/.test(clean)){type='bracket';name='Staffa a L personalizzata';params={width:pick([/(?:larghezza|larga)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[0]||50),height:pick([/(?:altezza|alta)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[1]||40),depth:pick([/(?:profondita|profonda)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[2]||20),thickness:pick([/(?:spessore|spessa)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums.at(-1)||4)};}
+ else if(/rondella|anello|boccola/.test(clean)){type='tube';name='Rondella personalizzata';params={outerDiameter:pick([/(?:diametro\s*(?:esterno|est\.?)[^\d]{0,12})(\d+(?:\.\d+)?)/,/(?:esterno)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[0]||30),innerDiameter:pick([/(?:foro|diametro\s*(?:interno|int\.?))[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[1]||10),height:pick([/(?:spessore|altezza)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums.at(-1)||3)};}
+ else if(/puleggia/.test(clean)){type='pulley';name='Puleggia personalizzata';params={diameter:pick([/(?:diametro|larga|larghezza)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[0]||60),holeDiameter:pick([/(?:foro|interno)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[1]||8),height:pick([/(?:spessore|altezza)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums.at(-1)||12)};}
+ else if(/piastra|lastra/.test(clean)){type='plane';name='Piastra personalizzata';params={width:pick([/(?:larghezza|larga|width)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[0]||40),depth:pick([/(?:profondita|profonda|lunghezza)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[1]||40),thickness:pick([/(?:spessore|spessa)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[2]||3)};}
+ else if(/cilindro|perno|asta/.test(clean)){type='cylinder';name='Cilindro personalizzato';params={diameter:pick([/(?:diametro|diam\.?)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[0]||30),height:pick([/(?:altezza|lunghezza)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums.at(-1)||40)};}
+ else if(/cono/.test(clean)){type='cone';name='Cono personalizzato';params={diameter:pick([/(?:diametro|base)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[0]||30),height:pick([/(?:altezza)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums.at(-1)||40)};}
+ else if(/sfera|palla/.test(clean)){type='sphere';name='Sfera personalizzata';params={diameter:pick([/(?:diametro)[^\d]{0,12}(\d+(?:\.\d+)?)/],nums[0]||30)};}
+ else {type='box';name='Blocco personalizzato';let dims=[];const xyz=clean.match(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)/);dims=xyz?[+xyz[1],+xyz[2],+xyz[3]]:nums;params={width:dims[0]||30,depth:dims[1]||30,height:dims[2]||20};}
+ if((type==='tube'||type==='nut')&&params.innerDiameter>=params.outerDiameter){$('#generatorStatus').textContent='Il diametro interno deve essere inferiore a quello esterno. Correggi la descrizione.';return}
+ if(type==='gear'&&params.holeDiameter>=params.diameter*.7){$('#generatorStatus').textContent='Il foro dell’ingranaggio è troppo grande rispetto al diametro esterno.';return}
+ if(type==='flange'&&params.holeDiameter>=params.diameter){$('#generatorStatus').textContent='Il foro centrale deve essere più piccolo del diametro della flangia.';return}
+ const spec=geometryParamSpec(type);const geom=makeParamGeometry(type,params);if(!geom){$('#generatorStatus').textContent='Non sono riuscito a costruire questa forma. Prova con ingranaggio, flangia, raccordo a gomito, cerniera, tubo, rondella, dado, staffa a L, cilindro, piastra, blocco, cono, sfera o puleggia.';return}
+ const m=new THREE.Mesh(geom,mat());if(wireframeView)m.material.wireframe=true;m.userData={id:counter++,type,name,color:'#65cdbd',geometryParams:params};const box=new THREE.Box3().setFromObject(m);m.position.set(0,0,-box.min.z+1);scene.add(m);items.push(m);choose(m);$('#generatorStatus').textContent='Creato: '+name+'. Parametri: '+spec.map(([k,label])=>label+' '+params[k]+' mm').join(' · ')+'. Puoi selezionarlo e aprire “Modifica geometria”.';say(name+' creato dal generatore geometrico.');rememberUndoState(true);
+}
+$('#generateGeometry').onclick=generateFromDescription;
+const geometryCatalogue=[
+ {name:'Tubo cavo',keys:'tubo cilindro cavo boccola',desc:'Tubo diritto con foro passante. Puoi indicare diametro esterno, diametro interno e altezza.',prompt:'Tubo esterno 30, interno 20, altezza 50 mm'},
+ {name:'Cilindro',keys:'cilindro perno asta',desc:'Cilindro pieno. Puoi specificare diametro e altezza.',prompt:'Cilindro diametro 25, altezza 60 mm'},
+ {name:'Piastra',keys:'piastra lastra rettangolo',desc:'Piastra rettangolare piatta. Puoi specificare larghezza, profondità e spessore.',prompt:'Piastra larga 80, profonda 40, spessa 5 mm'},
+ {name:'Blocco',keys:'blocco cubo parallelepipedo',desc:'Blocco rettangolare pieno. Puoi indicare le tre dimensioni in millimetri.',prompt:'Blocco 30 x 20 x 15 mm'},
+ {name:'Rondella',keys:'rondella anello boccola',desc:'Anello piatto con foro centrale. Puoi specificare diametro esterno, foro e spessore.',prompt:'Rondella diametro esterno 30, foro 10, spessore 3 mm'},
+ {name:'Dado esagonale',keys:'dado ghiera esagonale',desc:'Dado a sei lati con foro centrale. Puoi indicare diametro, foro e altezza.',prompt:'Dado esagonale diametro 18, foro 8, altezza 10 mm'},
+ {name:'Staffa a L',keys:'staffa squadretta angolare supporto',desc:'Supporto ad angolo retto. Puoi specificare larghezza, altezza, profondità e spessore.',prompt:'Staffa a L larga 50, alta 40, profonda 20, spessore 4 mm'},
+ {name:'Ingranaggio',keys:'ingranaggio ruota dentata gear',desc:'Ruota dentata semplificata. Puoi specificare numero di denti, diametro, foro e spessore.',prompt:'Ingranaggio 24 denti, diametro 50, foro 8, spessore 8 mm'},
+ {name:'Flangia',keys:'flangia piastra circolare',desc:'Disco con foro centrale e fori di fissaggio distribuiti in cerchio.',prompt:'Flangia diametro 60, foro 20, 4 fori da 5, spessore 6 mm'},
+ {name:'Raccordo a gomito',keys:'gomito raccordo curva tubo curvo',desc:'Raccordo curvo cavo. Puoi indicare angolo, diametro del passaggio e raggio della curva.',prompt:'Raccordo a gomito cavo 90 gradi diametro 20, raggio 30 mm'},
+ {name:'Cerniera con perno',keys:'cerniera cardine perno',desc:'Cerniera semplificata con due ali e perno centrale. Puoi indicare lunghezza, larghezza, spessore e diametro del perno.',prompt:'Cerniera con perno lunghezza 50, larghezza 20, spessore 3, perno 4 mm'},
+ {name:'Cono',keys:'cono conico',desc:'Solido con base circolare e punta. Puoi specificare diametro della base e altezza.',prompt:'Cono diametro 30, altezza 40 mm'},
+ {name:'Sfera',keys:'sfera palla',desc:'Sfera piena. Puoi indicare il diametro.',prompt:'Sfera diametro 30 mm'},
+ {name:'Puleggia',keys:'puleggia ruota cinghia',desc:'Ruota per cinghia con foro centrale. Puoi specificare diametro, foro e spessore.',prompt:'Puleggia diametro 60, foro 8, spessore 12 mm'}
+];
+function renderGeometryCatalogue(){const q=$('#geometrySearch').value.trim().toLocaleLowerCase('it'),sel=$('#geometrySelect'),previous=sel.value;sel.innerHTML='';const matches=geometryCatalogue.filter(x=>(x.name+' '+x.keys+' '+x.desc).toLocaleLowerCase('it').includes(q));matches.forEach(x=>{const o=document.createElement('option');o.value=x.name;o.textContent=x.name;sel.append(o)});if(matches.some(x=>x.name===previous))sel.value=previous;else if(matches.length)sel.selectedIndex=0;updateGeometryDescription();}
+function updateGeometryDescription(){const item=geometryCatalogue.find(x=>x.name===$('#geometrySelect').value);$('#geometryDescription').textContent=item?item.desc:'Nessun pezzo trovato. Prova un altro termine di ricerca.';$('#useGeometryExample').disabled=!item;}
+$('#geometrySearch').addEventListener('input',renderGeometryCatalogue);$('#geometrySelect').addEventListener('change',updateGeometryDescription);$('#useGeometryExample').onclick=()=>{const item=geometryCatalogue.find(x=>x.name===$('#geometrySelect').value);if(!item)return;$('#geometryPrompt').value=item.prompt;$('#geometryPrompt').focus();$('#generatorStatus').textContent='Esempio caricato: puoi cambiare le misure nella descrizione e poi premere “Crea oggetto 3D”.'};renderGeometryCatalogue();
 function renderShapeChoices(){const q=$('#shapeSearch').value.trim().toLocaleLowerCase('it'),box=$('#shapePanel');box.innerHTML='';shapes.filter(([t,n])=>(t+' '+n).toLocaleLowerCase('it').includes(q)).forEach(([t,n])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>addShape(t);box.append(b)});if(!box.children.length)box.textContent='Nessuna figura trovata.'}$('#shapeSearch').addEventListener('input',renderShapeChoices);renderShapeChoices();
-const library=[['gear','Ingranaggio'],['chainLink','Maglia catena'],['pulley','Puleggia'],['bolt','Bullone']];library.forEach(([t,n])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{const m=new THREE.Mesh(geometry(t),mat());m.userData={id:counter++,type:t,name:n,color:'#65cdbd'};m.position.set(items.length*8,0,10);scene.add(m);items.push(m);choose(m);say(n+' aggiunto dalla libreria.')} ;$('#libraryPanel').append(b)});
+
 function setTool(mode){activeMode=mode;transform.setMode(mode==='rotate'?'rotate':'translate');transform.setTranslationSnap(mode==='move'?Number($('#moveSnap').value):null);transform.setRotationSnap(mode==='rotate'?THREE.MathUtils.degToRad(Number($('#rotateSnap').value)):null);$('#selectTool').classList.toggle('active',mode==='select');$('#moveTool').classList.toggle('active',mode==='move');$('#rotateTool').classList.toggle('active',mode==='rotate');$('#drawPathTool').classList.toggle('active',mode==='draw');if(mode==='draw'){transform.detach();controls.enabled=false;say('Disegna trascinando sul piatto; rilascia per completare il percorso.')}else if(mode==='select'){transform.detach();controls.enabled=true}else if(selected&&!booleanMode)transform.attach(selected);say(mode==='select'?'Seleziona un oggetto.':mode==='move'?'Sposta: trascina le frecce.':mode==='rotate'?'Ruota: trascina gli anelli.':'Tieni premuto il tasto sinistro e traccia il percorso sul piatto; rilascia per inserire il diametro.')}
 $('#selectTool').onclick=()=>setTool('select');$('#moveTool').onclick=()=>setTool('move');$('#rotateTool').onclick=()=>setTool('rotate');$('#drawPathTool').onclick=()=>setTool(activeMode==='draw'?'select':'draw');
 $('#moveSnap').onchange=()=>{if(activeMode==='move')transform.setTranslationSnap(Number($('#moveSnap').value))};$('#rotateSnap').onchange=()=>{if(activeMode==='rotate')transform.setRotationSnap(THREE.MathUtils.degToRad(Number($('#rotateSnap').value)))};
-$('#placeOnBase').onclick=()=>{if(!selected)return say('Seleziona prima un oggetto.');selected.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(selected);selected.position.z-=b.min.z;selected.updateMatrixWorld(true);updateSelection();say('Oggetto appoggiato sulla base (Z=0).')};
+$('#placeOnBase').onclick=()=>{
+ if(!selected)return say('Seleziona prima un oggetto.');
+ selected.updateWorldMatrix(true,true);
+ const bounds=new THREE.Box3().setFromObject(selected);
+ const bottomZ=bounds.min.z;
+ selected.position.z-=bottomZ;
+ selected.updateWorldMatrix(true,true);
+ const check=new THREE.Box3().setFromObject(selected);
+ // Compensa eventuali residui numerici: la faccia inferiore coincide con Z=0.
+ selected.position.z-=check.min.z;
+ selected.updateWorldMatrix(true,true);
+ updateSelection();rememberUndoState(true);
+ say('Pezzo appoggiato sul piano: Z minimo = 0 mm.');
+};
+let wireframeView=false;
+$('#wireframeToggle').onclick=()=>{
+ wireframeView=!wireframeView;
+ items.forEach(m=>{if(Array.isArray(m.material))m.material.forEach(x=>x.wireframe=wireframeView);else m.material.wireframe=wireframeView;});
+ $('#wireframeToggle').classList.toggle('active',wireframeView);
+ $('#wireframeToggle').textContent=wireframeView?'◇ Vista solida':'◇ Vista a linee';
+ say(wireframeView?'Vista a linee attiva: puoi controllare le sovrapposizioni.':'Vista solida ripristinata.');
+};
 $('#pcolor').oninput=()=>{if(!selected)return;selected.userData.color=$('#pcolor').value;selected.material.color.set(selectedSet.includes(selected)?0xffbd69:selected.userData.color)};
 $('#apply').onclick=()=>{if(!selected)return;selected.userData.name=$('#pname').value||selected.userData.name;selected.userData.color=$('#pcolor').value||'#65cdbd';const old=new THREE.Box3().setFromObject(selected).getSize(new THREE.Vector3()),target=new THREE.Vector3(Math.max(.1,+$('#sx').value),Math.max(.1,+$('#sy').value),Math.max(.1,+$('#sz').value));selected.scale.set(selected.scale.x*target.x/Math.max(old.x,.001),selected.scale.y*target.y/Math.max(old.y,.001),selected.scale.z*target.z/Math.max(old.z,.001));selected.position.set(+$ ('#px').value,+$('#py').value,+$('#pz').value);selected.rotation.set(THREE.MathUtils.degToRad(+$ ('#rx').value),THREE.MathUtils.degToRad(+$ ('#ry').value),THREE.MathUtils.degToRad(+$ ('#rz').value));updateSelection();say('Misure applicate.')};
 $('#delete').onclick=()=>{selectedSet.forEach(m=>{scene.remove(m);m.geometry.dispose()});items=items.filter(m=>!selectedSet.includes(m));selectedSet=[];updateSelection();say('Oggetto eliminato.')};
-function serialise(){return {app:'My3D Lab',version:4,unit:'mm',objects:items.map(m=>({type:m.userData.type,name:m.userData.name,id:m.userData.id,text:m.userData.text||null,path:m.userData.path||null,diameter:m.userData.diameter||null,length:m.userData.length||null,profile:m.userData.profile||'round',smoothing:m.userData.smoothing||'medium',geometryParams:m.userData.geometryParams||null,color:m.userData.color||'#65cdbd',position:m.position.toArray(),rotation:m.rotation.toArray(),scale:m.scale.toArray()}))}}
+
+const materialPresets={
+ PLA:{nozzle:220,bed:55,speed:150,layer:0.20,infill:15},
+ PETG:{nozzle:245,bed:70,speed:80,layer:0.20,infill:20},
+ TPU:{nozzle:230,bed:40,speed:30,layer:0.20,infill:15}
+};
+let printSettings={material:'PLA',...materialPresets.PLA};
+function showPrintSettings(){
+ $('#materialPreset').value=printSettings.material;
+ $('#nozzleTemp').value=printSettings.nozzle;$('#bedTemp').value=printSettings.bed;
+ $('#printSpeed').value=printSettings.speed;$('#layerHeight').value=printSettings.layer;
+ $('#infill').value=printSettings.infill;
+}
+function readPrintSettings(){
+ printSettings={material:$('#materialPreset').value,nozzle:Number($('#nozzleTemp').value)||220,
+ bed:Number($('#bedTemp').value)||55,speed:Number($('#printSpeed').value)||30,
+ layer:Number($('#layerHeight').value)||0.2,infill:Math.min(100,Math.max(0,Number($('#infill').value)||0))};
+}
+$('#materialPreset').onchange=()=>{
+ const preset=materialPresets[$('#materialPreset').value];printSettings={material:$('#materialPreset').value,...preset};showPrintSettings();rememberUndoState(true);
+ say('Preset '+printSettings.material+' caricato. Verifica i valori con la bobina utilizzata.');
+};
+['nozzleTemp','bedTemp','printSpeed','layerHeight','infill'].forEach(id=>{$('#'+id).addEventListener('change',()=>{readPrintSettings();rememberUndoState(true)})});
+$('#applyMaterialPreset').onclick=()=>{
+ printSettings={material:$('#materialPreset').value,...materialPresets[$('#materialPreset').value]};
+ showPrintSettings();rememberUndoState(true);
+ say('Valori consigliati ripristinati per '+printSettings.material+'.');
+};
+showPrintSettings();
+function serialise(){readPrintSettings();return {app:'My3D Lab',version:5,unit:'mm',printSettings:{...printSettings},objects:items.map(m=>({type:m.userData.type,name:m.userData.name,id:m.userData.id,text:m.userData.text||null,path:m.userData.path||null,diameter:m.userData.diameter||null,length:m.userData.length||null,profile:m.userData.profile||'round',smoothing:m.userData.smoothing||'medium',geometryParams:m.userData.geometryParams||null,color:m.userData.color||'#65cdbd',position:m.position.toArray(),rotation:m.rotation.toArray(),scale:m.scale.toArray()}))}}
 let undoHistory=[],lastUndoState='',undoBusy=false;
 function undoSignature(){return JSON.stringify(serialise())}
 function rememberUndoState(force=false){
@@ -243,8 +365,8 @@ setInterval(()=>rememberUndoState(),450);
 function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 $('#save').onclick=()=>download(new Blob([JSON.stringify(serialise(),null,2)],{type:'application/json'}),'my3dlab-progetto.json');
 async function textGeometry(value){const {FontLoader}=await import('three/addons/loaders/FontLoader.js'),{TextGeometry}=await import('three/addons/geometries/TextGeometry.js'),loader=new FontLoader(),font=await loader.loadAsync('https://cdn.jsdelivr.net/npm/three@0.180.0/examples/fonts/helvetiker_bold.typeface.json');const g=new TextGeometry(value,{font,size:18,depth:4,curveSegments:8,bevelEnabled:true,bevelThickness:.5,bevelSize:.3,bevelSegments:2});g.computeBoundingBox();return g}
-$('#addText').onclick=async()=>{const v=prompt('Scrivi il testo 3D:','CIAO');if(!v)return;try{const m=new THREE.Mesh(await textGeometry(v),mat());m.userData={id:counter++,type:'text',name:v,text:v,color:'#65cdbd'};scene.add(m);items.push(m);choose(m);say('Testo 3D creato.')}catch(e){say('Font non caricato: controlla la connessione.')}};
-async function restore(d){if(!d||!Array.isArray(d.objects))throw Error('Formato progetto non valido');items.forEach(m=>{scene.remove(m);m.geometry.dispose()});items=[];selectedSet=[];counter=1;for(const o of d.objects){const g=o.type==='text'&&o.text?await textGeometry(o.text):(o.type==='freeTube'&&o.path?freeTubeGeometry(o.path,o.diameter||8,o.length||0,o.profile||'round'):geometry(o.type)),m=new THREE.Mesh(g,mat());m.userData={id:o.id||counter,type:o.type,name:o.name||o.type,text:o.text||null,path:o.path||null,diameter:o.diameter||null,length:o.length||null,profile:o.profile||'round',smoothing:o.smoothing||'medium',geometryParams:o.geometryParams||null,color:o.color||'#65cdbd'};if(o.geometryParams){const pg=makeParamGeometry(o.type,o.geometryParams);if(pg){m.geometry.dispose();m.geometry=pg}}m.material.color.set(m.userData.color);m.position.fromArray(o.position||[0,0,20]);m.rotation.fromArray(o.rotation||[0,0,0]);m.scale.fromArray(o.scale||[1,1,1]);scene.add(m);items.push(m);counter=Math.max(counter,(m.userData.id||0)+1)}choose(items[0]||null);say('Progetto caricato.')}
+$('#addText').onclick=async()=>{const v=prompt('Scrivi il testo 3D:','CIAO');if(!v)return;try{const m=new THREE.Mesh(await textGeometry(v),mat());if(wireframeView)m.material.wireframe=true;m.userData={id:counter++,type:'text',name:v,text:v,color:'#65cdbd'};scene.add(m);items.push(m);choose(m);say('Testo 3D creato.')}catch(e){say('Font non caricato: controlla la connessione.')}};
+async function restore(d){if(!d||!Array.isArray(d.objects))throw Error('Formato progetto non valido');if(d.printSettings){const ps=d.printSettings,base=materialPresets[ps.material]||materialPresets.PLA;printSettings={material:materialPresets[ps.material]?ps.material:'PLA',nozzle:Number(ps.nozzle)||base.nozzle,bed:Number(ps.bed)||base.bed,speed:Number(ps.speed)||base.speed,layer:Number(ps.layer)||base.layer,infill:Number(ps.infill??base.infill)};showPrintSettings()}items.forEach(m=>{scene.remove(m);m.geometry.dispose()});items=[];selectedSet=[];counter=1;for(const o of d.objects){const g=o.type==='text'&&o.text?await textGeometry(o.text):(o.type==='freeTube'&&o.path?freeTubeGeometry(o.path,o.diameter||8,o.length||0,o.profile||'round'):geometry(o.type)),m=new THREE.Mesh(g,mat());m.userData={id:o.id||counter,type:o.type,name:o.name||o.type,text:o.text||null,path:o.path||null,diameter:o.diameter||null,length:o.length||null,profile:o.profile||'round',smoothing:o.smoothing||'medium',geometryParams:o.geometryParams||null,color:o.color||'#65cdbd'};if(o.geometryParams){const pg=makeParamGeometry(o.type,o.geometryParams);if(pg){m.geometry.dispose();m.geometry=pg}}m.material.color.set(m.userData.color);if(wireframeView)m.material.wireframe=true;m.position.fromArray(o.position||[0,0,20]);m.rotation.fromArray(o.rotation||[0,0,0]);m.scale.fromArray(o.scale||[1,1,1]);scene.add(m);items.push(m);counter=Math.max(counter,(m.userData.id||0)+1)}choose(items[0]||null);say('Progetto caricato.')}
 $('#load').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{await restore(JSON.parse(await f.text()))}catch(err){say('Impossibile aprire: '+err.message)}e.target.value=''};
 $('#new').onclick=()=>{items.forEach(m=>{scene.remove(m);m.geometry.dispose()});items=[];selectedSet=[];counter=1;updateSelection();say('Nuovo progetto.')};
 $('#saveLocal').onclick=()=>{try{localStorage.setItem('my3dlab-project',JSON.stringify(serialise()));say('Progetto salvato in questo browser.')}catch(e){say('Salvataggio locale non disponibile.')}};
